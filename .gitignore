@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build outputs
+dist/
+build/
+out/
+*.vsix
+*.tsbuildinfo
+
+# Runtime & database artifacts
+*.db
+*.sqlite
+*.sqlite3
+backend/data/
+.impactguard-worktrees/
+.pytest_cache/
+.coverage
+htmlcov/
+playwright-report/
+test-results/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode-test/

@@ -1,0 +1,85 @@
+{
+  "name": "impactguard-ai-vscode",
+  "displayName": "ImpactGuard AI — Before It Breaks",
+  "description": "Pre-change dependency intelligence, impact prediction, and verified repair integration for ImpactGuard AI.",
+  "version": "1.0.0",
+  "publisher": "impactguard-ai",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Linters",
+    "Testing"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "impactguard",
+          "title": "ImpactGuard AI",
+          "icon": "resources/impactguard-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "impactguard": [
+        {
+          "id": "impactguard.statusView",
+          "name": "Connection & Workspace"
+        },
+        {
+          "id": "impactguard.findingsView",
+          "name": "Analysis & Impact Findings"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "impactguard.connect",
+        "title": "ImpactGuard: Connect to Local Backend"
+      },
+      {
+        "command": "impactguard.scanWorkspace",
+        "title": "ImpactGuard: Scan Authorized Workspace"
+      },
+      {
+        "command": "impactguard.analyzeActiveFile",
+        "title": "ImpactGuard: Analyse Change Impact for Active File"
+      },
+      {
+        "command": "impactguard.openDashboard",
+        "title": "ImpactGuard: Open Web Dashboard"
+      }
+    ],
+    "configuration": {
+      "title": "ImpactGuard AI",
+      "properties": {
+        "impactguard.backendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000",
+          "description": "Local ImpactGuard AI FastAPI backend URL"
+        },
+        "impactguard.dashboardUrl": {
+          "type": "string",
+          "default": "http://localhost:5173",
+          "description": "ImpactGuard AI web dashboard URL"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "node --test out/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.7.2"
+  }
+}

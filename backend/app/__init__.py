@@ -1,0 +1,1 @@
+"""ImpactGuard AI backend package."""
